@@ -10,7 +10,7 @@ This starter note lives in `content/notes/`. Replace or delete it once your own 
 
 ## Design System Overview
 
-The layout separates reading chrome from long-form prose: a quiet left rail (`#f5f4ef`) anchors navigation, a centered 790px column on warm paper (`#fffefa`) holds Source Serif 4 body text (paired with Inter UI headings and JetBrains Mono code), and a sticky right rail tracks headings as you scroll.
+The layout separates reading chrome from long-form prose: a quiet left rail (`#f5f4ef`) anchors navigation, a centered 790px column on warm paper (`#fffefa`) holds Source Serif 4 body text (paired with IBM Plex Sans UI headings and JetBrains Mono code), and a sticky right rail tracks headings as you scroll.
 
 > Good technical writing benefits from the same restraint as a printed monograph: generous margins, clear hierarchy, and zero visual noise competing with equations or code.
 

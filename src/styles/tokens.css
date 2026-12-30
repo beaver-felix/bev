@@ -2,6 +2,7 @@
 @source "../components";
 @source "../layouts";
 @source "../pages";
+@source "../../content";
 
 @theme inline {
   --color-paper: var(--paper);
@@ -19,7 +20,6 @@
 :root {
   --paper: #fffefa;
   --surface-raised: #ffffff;
-  --hero-start: #f8f6f0;
   --rail: #f5f4ef;
   --rail-hover: #ecebe4;
   --rail-active: #e5eceb;
@@ -48,7 +48,7 @@
   --border-console: #dce6df;
   --console-ink: #315e4c;
   --console-muted: #6a8778;
-  --sans: var(--font-inter, Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif);
+  --sans: var(--font-ibm-plex-sans, "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif);
   --serif: var(--font-source-serif, Charter, "Bitstream Charter", Georgia, "Times New Roman", serif);
   --mono: var(--font-jetbrains-mono, "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", monospace);
 }
@@ -65,7 +65,7 @@
   body {
     margin: 0;
     color: var(--ink);
-    background-color: var(--paper);
+    background-color: transparent;
     font-family: var(--serif);
     font-size: 19px;
     line-height: 1.72;
@@ -81,6 +81,13 @@
 
   a:hover {
     color: var(--accent);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
   }
 
   ::selection {

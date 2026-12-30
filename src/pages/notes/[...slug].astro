@@ -1,13 +1,12 @@
 ---
 import { render } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
+import Layout, { type PageTurnLink } from '../../layouts/Layout.astro';
 import {
-	formatDate,
-	formatIsoDate,
 	getNoteNeighbors,
 	getPublishedNotes,
 	type IndexedNote,
 } from '../../lib/notes';
+import { formatDate, formatIsoDate } from '../../lib/utils';
 
 export async function getStaticPaths() {
 	const notes = await getPublishedNotes();
@@ -32,7 +31,7 @@ const { item, neighbors } = Astro.props;
 const { Content, headings } = await render(item.note);
 const { title, description, pubDate, updatedDate, category, tags } = item.note.data;
 
-const prevLink = neighbors.prev
+const prevLink: PageTurnLink = neighbors.prev
 	? {
 			href: neighbors.prev.href,
 			label: neighbors.prev.note.data.title,
@@ -44,7 +43,7 @@ const prevLink = neighbors.prev
 			eyebrow: 'ARCHIVE',
 		};
 
-const nextLink = neighbors.next
+const nextLink: PageTurnLink | null = neighbors.next
 	? {
 			href: neighbors.next.href,
 			label: neighbors.next.note.data.title,
@@ -59,7 +58,8 @@ const nextLink = neighbors.next
 	metaLeft="NOTES"
 	metaRight={`${category} ${item.index} · ${formatDate(pubDate)}`}
 	ogType="article"
-	isOverview={false}
+	publishedTime={pubDate}
+	modifiedTime={updatedDate}
 	headings={headings}
 	prev={prevLink}
 	next={nextLink}

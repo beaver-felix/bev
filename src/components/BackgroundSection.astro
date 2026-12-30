@@ -1,0 +1,88 @@
+---
+import { Icon } from 'astro-icon/components';
+import { normalizeChip, type Profile } from '../data/profile';
+import { formatIndex } from '../lib/utils';
+
+interface Props {
+	profile: Profile;
+}
+
+const { profile } = Astro.props;
+const chipGroupCount = profile.chipGroups.length;
+---
+
+<dl class="profile-list">
+	{
+		profile.chipGroups.map((row, idx) => (
+			<div class="profile-row">
+				<dt class="profile-term">
+					<span class="profile-index">{formatIndex(idx + 1)}</span>
+					<span>{row.label}</span>
+				</dt>
+				<dd class="profile-detail">
+					<div class="profile-chips">
+						{row.items.map((item) => {
+							const chip = normalizeChip(item);
+							return (
+								<span
+									class:list={[
+										'profile-chip',
+										{
+											'profile-chip--focus': row.variant === 'focus',
+											'profile-chip--mono': row.variant === 'mono',
+											'profile-chip--tinted': Boolean(chip.color),
+										},
+									]}
+									style={chip.color ? `--chip-color: ${chip.color}` : undefined}
+								>
+									{chip.icon && (
+										<Icon
+											name={chip.icon}
+											class="profile-chip-icon"
+											aria-hidden="true"
+										/>
+									)}
+									<span>{chip.label}</span>
+								</span>
+							);
+						})}
+					</div>
+				</dd>
+			</div>
+		))
+	}
+
+	<div class="profile-row">
+		<dt class="profile-term">
+			<span class="profile-index">{formatIndex(chipGroupCount + 1)}</span>
+			<span>Languages</span>
+		</dt>
+		<dd class="profile-detail">
+			<div class="lang-list">
+				{
+					profile.languages.map((lang) => (
+						<span class="lang-item">
+							{lang.flag && (
+								<Icon name={lang.flag} class="lang-flag" aria-hidden="true" />
+							)}
+							<span class="lang-name">{lang.name}</span>
+							<span class="lang-level">{lang.level}</span>
+						</span>
+					))
+				}
+			</div>
+		</dd>
+	</div>
+
+	<div class="profile-row">
+		<dt class="profile-term">
+			<span class="profile-index">{formatIndex(chipGroupCount + 2)}</span>
+			<span>Areas of Interest</span>
+		</dt>
+		<dd class="profile-detail">
+			<p class="profile-prose">
+				{profile.interests.join(', ')}, and more&hellip;
+			</p>
+		</dd>
+	</div>
+</dl>

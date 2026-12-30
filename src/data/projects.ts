@@ -9,14 +9,14 @@ export interface Project {
 }
 
 export const projects: readonly Project[] = [
-	{
-		title: 'Personal Site: beaver-felix.dev',
-		summary:
-			'Personal site and technical notebook built with an editorial monograph layout, self-hosted variable fonts, Shiki code cards, and Markdown content collections.',
-		stack: ['Astro', 'TypeScript', 'Tailwind CSS'],
-		year: '2026',
-		status: 'Active',
-		repo: 'https://github.com/beaver-felix/bev',
-		demo: '/',
-	},
+	// {
+	// 	title: 'beaver-felix.dev',
+	// 	summary:
+	// 		'Personal site and technical notebook built with an editorial monograph layout, self-hosted variable fonts, Shiki code cards, and Markdown content collections.',
+	// 	stack: ['Astro', 'TypeScript', 'Tailwind CSS'],
+	// 	year: '2026',
+	// 	status: 'Active',
+	// 	repo: 'https://github.com/beaver-felix/bev',
+	// 	demo: '/',
+	// },
 ];

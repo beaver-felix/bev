@@ -1,13 +1,16 @@
 ---
 import type { MarkdownHeading } from 'astro';
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import backgroundImg from '../assets/background.jpg';
+import Footer from '../components/Footer.astro';
 import Navigation from '../components/Navigation.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import { profile } from '../data/profile';
-import { SITE } from '../data/site';
+import { RAIL_STORAGE_KEY, SITE } from '../data/site';
 import '../styles/global.css';
 
-interface PageTurnLink {
+export interface PageTurnLink {
 	href: string;
 	label: string;
 	eyebrow: string;
@@ -19,6 +22,8 @@ interface Props {
 	metaLeft?: string;
 	metaRight?: string;
 	ogType?: 'website' | 'article';
+	publishedTime?: Date;
+	modifiedTime?: Date;
 	isOverview?: boolean;
 	showToc?: boolean;
 	headings?: MarkdownHeading[];
@@ -28,10 +33,12 @@ interface Props {
 
 const {
 	title = profile.name,
-	description = `Personal site and technical notes by ${profile.name}.`,
+	description = `Personal site and technical notes by ${profile.name} — ${profile.headline}.`,
 	metaLeft = profile.name.toUpperCase(),
 	metaRight = SITE.defaultMetaRight,
 	ogType = 'website',
+	publishedTime,
+	modifiedTime,
 	isOverview = false,
 	showToc = !isOverview,
 	headings = [],
@@ -43,6 +50,12 @@ const fullTitle = title === profile.name ? title : `${title} · ${profile.name}`
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const hasToc = showToc && tocHeadings.length > 0;
+const pageBg = await getImage({
+	src: backgroundImg,
+	width: 1440,
+	format: 'webp',
+	quality: 72,
+});
 ---
 
 <!doctype html>
@@ -53,17 +66,28 @@ const hasToc = showToc && tocHeadings.length > 0;
 		<link rel="canonical" href={canonicalUrl} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
+		<meta property="og:site_name" content={profile.name} />
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:type" content={ogType} />
+		{
+			ogType === 'article' && publishedTime && (
+				<meta property="article:published_time" content={publishedTime.toISOString()} />
+			)
+		}
+		{
+			ogType === 'article' && modifiedTime && (
+				<meta property="article:modified_time" content={modifiedTime.toISOString()} />
+			)
+		}
 		<title>{fullTitle}</title>
 		<Font cssVariable="--font-source-serif" preload={[{ style: 'normal', subset: 'latin' }]} />
-		<Font cssVariable="--font-inter" preload={[{ style: 'normal', subset: 'latin' }]} />
+		<Font cssVariable="--font-ibm-plex-sans" preload={[{ style: 'normal', subset: 'latin' }]} />
 		<Font cssVariable="--font-jetbrains-mono" />
-		<script is:inline>
+		<script is:inline define:vars={{ railStorageKey: RAIL_STORAGE_KEY }}>
 			try {
-				if (localStorage.getItem('bev-rail') === 'collapsed') {
+				if (localStorage.getItem(railStorageKey) === 'collapsed') {
 					document.documentElement.dataset.rail = 'collapsed';
 				}
 			} catch (err) {
@@ -71,7 +95,8 @@ const hasToc = showToc && tocHeadings.length > 0;
 			}
 		</script>
 	</head>
-	<body class:list={[isOverview ? 'home-page' : 'reading-page', { 'no-toc': !hasToc }]}>
+	<body class:list={[{ 'home-page': isOverview, 'no-toc': !hasToc }]}>
+		<div class="page-backdrop" style={`--page-bg: url("${pageBg.src}")`} aria-hidden="true"></div>
 		<a class="skip-link" href="#reading">Skip to text</a>
 
 		<Navigation />
@@ -84,48 +109,45 @@ const hasToc = showToc && tocHeadings.length > 0;
 			aria-label="Toggle sidebar"
 			title="Toggle sidebar"
 		>
-			<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-				<rect x="1.5" y="2.5" width="13" height="11" rx="1.8" />
-				<line x1="5.5" y1="2.5" x2="5.5" y2="13.5" />
-			</svg>
+			<Icon name="sidebar" width={15} height={15} aria-hidden="true" />
 		</button>
 
-		<div class="reader-layout">
-			<main id="reading">
-				<div class="page-meta">
-					<span>{metaLeft}</span>
-					<span>{metaRight}</span>
-				</div>
+		<div class="reader-shell">
+			<div class="reader-layout">
+				<main id="reading" tabindex="-1">
+					<div class="page-meta">
+						<span>{metaLeft}</span>
+						<span>{metaRight}</span>
+					</div>
 
-				<article class="reader-prose">
-					<slot />
-				</article>
+					<article class="reader-prose">
+						<slot />
+					</article>
 
-				{
-					(prev || next) && (
-						<nav class="page-turn" aria-label="Pages">
-							{prev && (
-								<a href={prev.href}>
-									<small>{prev.eyebrow}</small>
-									← {prev.label}
-								</a>
-							)}
-							{next && (
-								<a class="next" href={next.href}>
-									<small>{next.eyebrow}</small>
-									{next.label} →
-								</a>
-							)}
-						</nav>
-					)
-				}
+					{
+						(prev || next) && (
+							<nav class="page-turn" aria-label="Pages">
+								{prev && (
+									<a href={prev.href}>
+										<small>{prev.eyebrow}</small>
+										← {prev.label}
+									</a>
+								)}
+								{next && (
+									<a class="next" href={next.href}>
+										<small>{next.eyebrow}</small>
+										{next.label} →
+									</a>
+								)}
+							</nav>
+						)
+					}
+				</main>
 
-				<footer class="page-footer">
-					{profile.name} · Personal notes &amp; writing.
-				</footer>
-			</main>
+				{hasToc && <TableOfContents headings={tocHeadings} />}
+			</div>
 
-			{hasToc && <TableOfContents headings={tocHeadings} />}
+			<Footer />
 		</div>
 
 		<script src="../scripts/reader.ts"></script>

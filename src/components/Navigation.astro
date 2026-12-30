@@ -3,8 +3,9 @@ import { Image } from 'astro:assets';
 import rezeAvatar from '../assets/reze.jpeg';
 import Social from './Social.astro';
 import { profile } from '../data/profile';
-import { HOME_SECTIONS, SITE, normalizePath } from '../data/site';
+import { HOME_SECTIONS, MOBILE_MEDIA, SITE, getSectionHref } from '../data/site';
 import { getPublishedNotes } from '../lib/notes';
+import { normalizePath } from '../lib/utils';
 
 const current = normalizePath(Astro.url.pathname);
 const isHome = current === '/';
@@ -14,7 +15,7 @@ const isNotesArchive = current === '/notes/';
 
 const sections = HOME_SECTIONS.map((sec) => ({
 	...sec,
-	href: isHome ? `#${sec.id}` : sec.isAnchor ? `/#${sec.id}` : '/',
+	href: getSectionHref(sec, isHome),
 }));
 ---
 
@@ -29,7 +30,7 @@ const sections = HOME_SECTIONS.map((sec) => ({
 				alt={profile.name}
 				loading="eager"
 			/>
-			<span class="brand-name">{profile.name}</span>
+			<span>{profile.name}</span>
 		</a>
 		<p class="subtitle">{profile.tagline}</p>
 	</div>
@@ -42,42 +43,46 @@ const sections = HOME_SECTIONS.map((sec) => ({
 			{sections.map((sec) => {
 				const isActive = isHome && sec.id === 'reading';
 				return (
-					<a
-						class:list={['book-link', { active: isActive }]}
-						href={sec.href}
-						data-section={sec.id}
-						aria-current={isActive ? 'page' : undefined}
-					>
-						<span class="link-index">{sec.index}</span>
-						<span>{sec.navLabel}</span>
-					</a>
+					<>
+						<a
+							class:list={['book-link', { active: isActive }]}
+							href={sec.href}
+							data-section={sec.id}
+							aria-current={isActive ? 'location' : undefined}
+						>
+							<span class="link-index">{sec.index}</span>
+							<span>{sec.navLabel}</span>
+						</a>
+						{sec.id === 'notes' && (
+							<div class="nav-sub">
+								{latestNotes.map((item) => {
+									const isNoteActive = current === normalizePath(item.href);
+									return (
+										<a
+											class:list={['book-link', { active: isNoteActive }]}
+											href={item.href}
+											aria-current={isNoteActive ? 'page' : undefined}
+										>
+											<span class="link-index">{item.index}</span>
+											<span class="book-link-title" title={item.note.data.title}>
+												{item.note.data.title}
+											</span>
+										</a>
+									);
+								})}
+								<a
+									class:list={['book-link', 'book-link--all', { active: isNotesArchive }]}
+									href="/notes/"
+									aria-current={isNotesArchive ? 'page' : undefined}
+								>
+									<span class="link-index" aria-hidden="true">→</span>
+									<span>All notes{notes.length > 0 ? ` (${notes.length})` : ''}</span>
+								</a>
+							</div>
+						)}
+					</>
 				);
 			})}
-
-			<div class="nav-label">Notes</div>
-			{latestNotes.map((item) => {
-				const isActive = current === normalizePath(item.href);
-				return (
-					<a
-						class:list={['book-link', { active: isActive }]}
-						href={item.href}
-						aria-current={isActive ? 'page' : undefined}
-					>
-						<span class="link-index">{item.index}</span>
-						<span class="book-link-title" title={item.note.data.title}>
-							{item.note.data.title}
-						</span>
-					</a>
-				);
-			})}
-			<a
-				class:list={['book-link', 'book-link--all', { active: isNotesArchive }]}
-				href="/notes/"
-				aria-current={isNotesArchive ? 'page' : undefined}
-			>
-				<span class="link-index" aria-hidden="true">→</span>
-				<span>All notes{notes.length > 0 ? ` (${notes.length})` : ''}</span>
-			</a>
 		</nav>
 
 		<div class="nav-bottom">
@@ -85,8 +90,8 @@ const sections = HOME_SECTIONS.map((sec) => ({
 			<Social />
 		</div>
 	</details>
-	<script is:inline>
-		if (window.matchMedia('(max-width: 780px)').matches) {
+	<script is:inline define:vars={{ mobileMedia: MOBILE_MEDIA }}>
+		if (window.matchMedia(mobileMedia).matches) {
 			document.querySelector('#site-rail .mobile-menu')?.removeAttribute('open');
 		}
 	</script>

@@ -1,40 +1,15 @@
 ---
-import locationUrl from '../assets/location.svg?url';
-import githubUrl from '../assets/github.svg?url';
-import linkedinUrl from '../assets/linkedin.svg?url';
-import facebookUrl from '../assets/facebook.svg?url';
-import gmailUrl from '../assets/gmail.svg?url';
-import { profile, type SocialIconKey } from '../data/profile';
-
-const iconUrlByKey: Record<SocialIconKey, string> = {
-	location: locationUrl,
-	github: githubUrl,
-	linkedin: linkedinUrl,
-	facebook: facebookUrl,
-	gmail: gmailUrl,
-};
+import { Icon } from 'astro-icon/components';
+import { profile } from '../data/profile';
+import { externalLinkAttrs } from '../lib/utils';
 ---
 
 <ul class="social-list" aria-label="Social links">
 	{
 		profile.socials.map((item) => (
 			<li>
-				<a
-					class="social-link"
-					href={item.href}
-					target={item.external ? '_blank' : undefined}
-					rel={item.external ? 'noopener noreferrer' : undefined}
-				>
-					<img
-						class="social-icon"
-						src={iconUrlByKey[item.icon]}
-						width="16"
-						height="16"
-						alt=""
-						aria-hidden="true"
-						loading="lazy"
-						decoding="async"
-					/>
+				<a class="social-link" href={item.href} {...externalLinkAttrs(item.href)}>
+					<Icon name={item.icon} class="social-icon" aria-hidden="true" />
 					<span>{item.label}</span>
 				</a>
 			</li>

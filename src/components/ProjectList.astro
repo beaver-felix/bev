@@ -1,6 +1,6 @@
 ---
 import type { Project } from '../data/projects';
-import { formatIndex } from '../lib/notes';
+import { externalLinkAttrs, formatIndex, isExternalHref } from '../lib/utils';
 
 interface Props {
 	items: readonly Project[];
@@ -13,7 +13,7 @@ const { items } = Astro.props;
 	items.length > 0 ? (
 		<ul class="project-list">
 			{items.map((project, idx) => {
-				const demoExternal = project.demo?.startsWith('http') ?? false;
+				const demoExternal = project.demo ? isExternalHref(project.demo) : false;
 				return (
 					<li class="project-card">
 						<div class="project-card-head">
@@ -39,20 +39,12 @@ const { items } = Astro.props;
 							{(project.repo || project.demo) && (
 								<div class="project-links">
 									{project.repo && (
-										<a
-											href={project.repo}
-											target="_blank"
-											rel="noopener noreferrer"
-										>
+										<a href={project.repo} {...externalLinkAttrs(project.repo)}>
 											Source <span aria-hidden="true">↗</span>
 										</a>
 									)}
 									{project.demo && (
-										<a
-											href={project.demo}
-											target={demoExternal ? '_blank' : undefined}
-											rel={demoExternal ? 'noopener noreferrer' : undefined}
-										>
+										<a href={project.demo} {...externalLinkAttrs(project.demo)}>
 											Visit <span aria-hidden="true">{demoExternal ? '↗' : '→'}</span>
 										</a>
 									)}

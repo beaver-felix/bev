@@ -36,6 +36,8 @@ const pageModules = import.meta.glob('/src/pages/**/*.{astro,md,mdx,html}', {
 	import: 'default',
 });
 
+let prodSitemapPromise: Promise<SitemapTree> | null = null;
+
 function parseStaticPageSegments(filePath: string): string[] | null {
 	if (!filePath.startsWith(PAGES_PREFIX)) return null;
 
@@ -125,7 +127,7 @@ function flattenTree(root: TreeNode): SitemapRow[] {
 	return rows;
 }
 
-export async function getSitemapTree(): Promise<SitemapTree> {
+async function buildSitemapTree(): Promise<SitemapTree> {
 	const root = createNode('');
 	root.anchors = HOME_SECTIONS.filter((sec) => sec.isAnchor).map((sec) => ({
 		name: `#${sec.id}`,
@@ -158,4 +160,12 @@ export async function getSitemapTree(): Promise<SitemapTree> {
 		pageCount: seenPages.size,
 		noteCount: notes.length,
 	};
+}
+
+export function getSitemapTree(): Promise<SitemapTree> {
+	if (import.meta.env.PROD) {
+		prodSitemapPromise ??= buildSitemapTree();
+		return prodSitemapPromise;
+	}
+	return buildSitemapTree();
 }

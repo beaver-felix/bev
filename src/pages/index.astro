@@ -1,55 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import BackgroundSection from '../components/BackgroundSection.astro';
 import NoteList from '../components/NoteList.astro';
 import ProjectList from '../components/ProjectList.astro';
-import SitemapSection from '../components/SitemapSection.astro';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import { SITE } from '../data/site';
-import { formatIndex, getPublishedNotes } from '../lib/notes';
+import { getPublishedNotes } from '../lib/notes';
 
 const notes = await getPublishedNotes();
 const latestNotes = notes.slice(0, SITE.latestNotesCount);
 const startHref = latestNotes.length > 0 ? latestNotes[0].href : '/notes/';
-const chipGroupCount = profile.chipGroups.length;
 ---
 
 <Layout
 	title={profile.name}
-	description={`Personal site and technical notes by ${profile.name} — ${profile.technicalSkills.join(', ')}.`}
 	metaLeft={profile.name.toUpperCase()}
 	metaRight="HOME"
 	isOverview={true}
 >
 	<section class="book-intro" aria-labelledby="home-title">
-		<svg
-			class="book-intro-bg"
-			viewBox="0 0 640 280"
-			preserveAspectRatio="xMaxYMid slice"
-			fill="none"
-			aria-hidden="true"
-		>
-			<path
-				d="M210 198 C255 198 272 96 312 96 C352 96 368 232 408 232 C448 232 468 62 508 62 C548 62 572 184 640 166"
-				stroke="var(--blue)"
-				stroke-width="1.4"
-				stroke-opacity="0.16"
-			/>
-			<path
-				d="M170 218 C222 218 248 134 294 134 C340 134 362 246 410 246 C458 246 482 108 530 108 C576 108 598 192 640 182"
-				stroke="var(--accent)"
-				stroke-width="1.15"
-				stroke-opacity="0.15"
-			/>
-			<path
-				d="M250 176 C294 176 316 144 358 144 C400 144 422 206 468 206 C514 206 544 132 640 144"
-				stroke="var(--blue)"
-				stroke-width="1"
-				stroke-dasharray="3 5"
-				stroke-opacity="0.14"
-			/>
-		</svg>
-
 		<div class="book-intro-body">
 			<p class="chapter-number">Overview</p>
 			<h1 id="home-title">Hello, I'm {profile.name}.</h1>
@@ -66,70 +36,6 @@ const chipGroupCount = profile.chipGroups.length;
 		</div>
 	</section>
 
-	<section class="profile-section" id="profile" aria-labelledby="profile-title">
-		<h2 id="profile-title">Background &amp; Toolkit</h2>
-		<dl class="profile-list">
-			{
-				profile.chipGroups.map((row, idx) => (
-					<div class="profile-row">
-						<dt class="profile-term">
-							<span class="profile-index">{formatIndex(idx + 1)}</span>
-							<span>{row.label}</span>
-						</dt>
-						<dd class="profile-detail">
-							<div class="profile-chips">
-								{row.items.map((item) => (
-									<span
-										class:list={[
-											'profile-chip',
-											{
-												'profile-chip--focus': row.variant === 'focus',
-												'profile-chip--mono': row.variant === 'mono',
-											},
-										]}
-									>
-										{item}
-									</span>
-								))}
-							</div>
-						</dd>
-					</div>
-				))
-			}
-
-			<div class="profile-row">
-				<dt class="profile-term">
-					<span class="profile-index">{formatIndex(chipGroupCount + 1)}</span>
-					<span>Languages</span>
-				</dt>
-				<dd class="profile-detail">
-					<div class="lang-list">
-						{
-							profile.languages.map((lang) => (
-								<span class="lang-item">
-									<span class="lang-name">{lang.name}</span>
-									<span class="lang-level">{lang.level}</span>
-								</span>
-							))
-						}
-					</div>
-				</dd>
-			</div>
-
-			<div class="profile-row">
-				<dt class="profile-term">
-					<span class="profile-index">{formatIndex(chipGroupCount + 2)}</span>
-					<span>Areas of Interest</span>
-				</dt>
-				<dd class="profile-detail">
-					<p class="profile-prose">
-						{profile.interests.join(', ')}, and more&hellip;
-					</p>
-				</dd>
-			</div>
-		</dl>
-	</section>
-
 	<section class="project-section" id="projects" aria-labelledby="projects-title">
 		<h2 id="projects-title">Projects</h2>
 		<ProjectList items={projects} />
@@ -139,14 +45,15 @@ const chipGroupCount = profile.chipGroups.length;
 		<div class="section-head">
 			<h2 id="notes-title">Notes</h2>
 			<a class="section-more" href="/notes/">
-				All notes{notes.length > 0 ? ` (${notes.length})` : ''} <span aria-hidden="true">→</span>
+				All notes{notes.length > 0 ? ` (${notes.length})` : ''}{' '}
+				<span aria-hidden="true">→</span>
 			</a>
 		</div>
 		<NoteList items={latestNotes} />
 	</section>
 
-	<section class="sitemap-section" id="sitemap" aria-labelledby="sitemap-title">
-		<h2 id="sitemap-title">Sitemap</h2>
-		<SitemapSection />
+	<section class="profile-section" id="profile" aria-labelledby="profile-title">
+		<h2 id="profile-title">Background</h2>
+		<BackgroundSection profile={profile} />
 	</section>
 </Layout>

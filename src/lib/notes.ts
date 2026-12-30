@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { formatIndex } from './utils';
 
 export type Note = CollectionEntry<'notes'>;
 
@@ -8,26 +9,7 @@ export interface IndexedNote {
 	href: string;
 }
 
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
-	year: 'numeric',
-	month: 'short',
-	day: 'numeric',
-	timeZone: 'UTC',
-});
-
 let prodNotesPromise: Promise<IndexedNote[]> | null = null;
-
-export function formatIndex(n: number): string {
-	return String(n).padStart(2, '0');
-}
-
-export function formatDate(date: Date): string {
-	return dateFormatter.format(date);
-}
-
-export function formatIsoDate(date: Date): string {
-	return date.toISOString().slice(0, 10);
-}
 
 async function loadPublishedNotes(): Promise<IndexedNote[]> {
 	const entries = await getCollection('notes', ({ data }) => !data.draft);

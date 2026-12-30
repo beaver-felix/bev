@@ -3,9 +3,10 @@ import Layout from '../../layouts/Layout.astro';
 import NoteList from '../../components/NoteList.astro';
 import { profile } from '../../data/profile';
 import { getPublishedNotes } from '../../lib/notes';
+import { formatCount } from '../../lib/utils';
 
 const notes = await getPublishedNotes();
-const countLabel = `${notes.length} ${notes.length === 1 ? 'NOTE' : 'NOTES'}`;
+const countLabel = formatCount(notes.length, 'NOTE');
 ---
 
 <Layout
@@ -13,8 +14,6 @@ const countLabel = `${notes.length} ${notes.length === 1 ? 'NOTE' : 'NOTES'}`;
 	description={`All technical notes and writing by ${profile.name}.`}
 	metaLeft="NOTES"
 	metaRight={countLabel}
-	isOverview={false}
-	showToc={false}
 	prev={{ href: '/', label: 'Home', eyebrow: 'OVERVIEW' }}
 >
 	<p class="chapter-number">Archive · {countLabel}</p>

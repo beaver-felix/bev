@@ -1,5 +1,6 @@
-const RAIL_STORAGE_KEY = 'bev-rail';
-const MOBILE_MEDIA = '(max-width: 780px)';
+import { MOBILE_MEDIA, RAIL_STORAGE_KEY } from '../data/site';
+
+const mobileQuery = window.matchMedia(MOBILE_MEDIA);
 
 interface ScrollSpyOptions {
 	topResetId?: string;
@@ -26,19 +27,23 @@ function bindScrollSpy(
 	const update = () => {
 		rafId = 0;
 
-		if (topResetId && window.scrollY < 80) {
+		if (topResetId && window.scrollY <= 4) {
 			emit(topResetId);
 			return;
 		}
 
-		const scrollBottom = window.innerHeight + window.scrollY;
-		if (scrollBottom >= document.documentElement.scrollHeight - 24) {
-			const last = elements[elements.length - 1];
-			if (last?.id) emit(last.id);
-			return;
-		}
+		const maxScroll = Math.max(
+			0,
+			document.documentElement.scrollHeight - window.innerHeight,
+		);
+		const topLine = Math.min(180, window.innerHeight * offsetRatio);
+		const bottomLine = Math.max(topLine, window.innerHeight - 48);
+		const rampDistance = Math.min(maxScroll, window.innerHeight * 0.9);
+		const remaining = Math.max(0, maxScroll - window.scrollY);
+		const bottomFactor =
+			rampDistance > 0 ? Math.max(0, 1 - remaining / rampDistance) : 0;
+		const threshold = topLine + (bottomLine - topLine) * bottomFactor;
 
-		const threshold = Math.min(180, window.innerHeight * offsetRatio);
 		let nextId = topResetId ?? elements[0].id;
 		for (const el of elements) {
 			if (el.getBoundingClientRect().top <= threshold) {
@@ -56,6 +61,7 @@ function bindScrollSpy(
 
 	window.addEventListener('scroll', schedule, { passive: true });
 	window.addEventListener('resize', schedule, { passive: true });
+	new ResizeObserver(schedule).observe(document.body);
 	update();
 }
 
@@ -63,8 +69,6 @@ function initRailToggle(): void {
 	const toggle = document.querySelector<HTMLButtonElement>('.rail-toggle');
 	const rail = document.querySelector<HTMLElement>('#site-rail');
 	if (!toggle || !rail) return;
-
-	const mobileQuery = window.matchMedia(MOBILE_MEDIA);
 
 	const syncState = (collapsed: boolean) => {
 		if (collapsed) document.documentElement.dataset.rail = 'collapsed';
@@ -95,12 +99,19 @@ function initNavigation(): void {
 	const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
 	if (!menu) return;
 
-	const mobileQuery = window.matchMedia(MOBILE_MEDIA);
 	menu.open = !mobileQuery.matches;
 
 	mobileQuery.addEventListener('change', (e) => {
 		menu.open = !e.matches;
 	});
+
+	for (const link of document.querySelectorAll<HTMLAnchorElement>('#site-rail a[href]')) {
+		link.addEventListener('click', () => {
+			if (mobileQuery.matches && link.hash && link.pathname === window.location.pathname) {
+				menu.open = false;
+			}
+		});
+	}
 
 	if (mobileQuery.matches) return;
 
@@ -119,9 +130,6 @@ function initHomeSectionSpy(): void {
 	];
 	if (navLinks.length === 0) return;
 
-	const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
-	const mobileQuery = window.matchMedia(MOBILE_MEDIA);
-
 	const setActive = (id: string) => {
 		for (const link of navLinks) {
 			const match = link.dataset.section === id;
@@ -134,7 +142,6 @@ function initHomeSectionSpy(): void {
 	for (const link of navLinks) {
 		link.addEventListener('click', () => {
 			if (link.dataset.section) setActive(link.dataset.section);
-			if (menu && mobileQuery.matches) menu.open = false;
 		});
 	}
 
@@ -143,6 +150,26 @@ function initHomeSectionSpy(): void {
 		.filter((el): el is HTMLElement => el !== null && el.id !== 'reading');
 
 	bindScrollSpy(sections, setActive, { topResetId: 'reading' });
+}
+
+function initSitemapDisclosure(): void {
+	const disclosure = document.querySelector<HTMLDetailsElement>('.sitemap-disclosure');
+	if (!disclosure) return;
+
+	const openIfTargeted = () => {
+		if (window.location.hash === '#sitemap') disclosure.open = true;
+	};
+
+	openIfTargeted();
+	window.addEventListener('hashchange', openIfTargeted);
+
+	for (const link of document.querySelectorAll<HTMLAnchorElement>(
+		'a[href="#sitemap"], a[href="/#sitemap"]',
+	)) {
+		link.addEventListener('click', () => {
+			disclosure.open = true;
+		});
+	}
 }
 
 function initCopyButtons(): void {
@@ -192,7 +219,10 @@ function initTocScrollspy(): void {
 
 	bindScrollSpy(headings, (id) => {
 		for (const link of tocLinks) {
-			link.classList.toggle('current', link.hash === `#${id}`);
+			const match = link.getAttribute('href') === `#${id}`;
+			link.classList.toggle('current', match);
+			if (match) link.setAttribute('aria-current', 'location');
+			else link.removeAttribute('aria-current');
 		}
 	});
 }
@@ -200,5 +230,6 @@ function initTocScrollspy(): void {
 initRailToggle();
 initNavigation();
 initHomeSectionSpy();
+initSitemapDisclosure();
 initCopyButtons();
 initTocScrollspy();

@@ -1,0 +1,27 @@
+---
+import SitemapSection from './SitemapSection.astro';
+import { profile } from '../data/profile';
+import { SITE } from '../data/site';
+import { externalLinkAttrs } from '../lib/utils';
+---
+
+<footer id="sitemap" class="site-footer" aria-labelledby="sitemap-title">
+	<div class="site-footer-content">
+		<SitemapSection />
+
+		<div class="site-footer-meta">
+			<p class="site-footer-owner">
+				&copy; {SITE.copyrightYear} {profile.name}. All rights reserved for original writing.
+			</p>
+			<p class="site-footer-legal">
+				Code licensed under{' '}
+				<a href={SITE.licenseUrl} {...externalLinkAttrs(SITE.licenseUrl)}>{SITE.license}</a>
+				{' · '}
+				<a href={SITE.repoUrl} {...externalLinkAttrs(SITE.repoUrl)}>
+					Source <span aria-hidden="true">↗</span>
+				</a>
+				{' · '}Built with Astro
+			</p>
+		</div>
+	</div>
+</footer>

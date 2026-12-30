@@ -1,38 +1,52 @@
 ---
 import { getSitemapTree } from '../lib/sitemap';
+import { formatCount } from '../lib/utils';
 
+interface Props {
+	open?: boolean;
+}
+
+const { open = false } = Astro.props;
 const { rows, pageCount, noteCount } = await getSitemapTree();
-const pageLabel = `${pageCount} ${pageCount === 1 ? 'page' : 'pages'}`;
-const noteLabel = `${noteCount} ${noteCount === 1 ? 'note' : 'notes'}`;
+const pageLabel = formatCount(pageCount, 'page');
+const noteLabel = formatCount(noteCount, 'note');
 ---
 
-<nav class="site-tree-card" aria-label="Site tree">
-	<ul class="site-tree">
-		{
-			rows.map((row) => (
-				<li class="tree-row">
-					<span class="tree-entry">
-						{row.prefix && <span class="tree-branch" aria-hidden="true">{row.prefix}</span>}
-						{row.href ? (
-							<a class="tree-link" href={row.href}>
-								{row.name}
-							</a>
-						) : (
-							<span class="tree-dir">{row.name}</span>
-						)}
-					</span>
-					{row.anchors && row.anchors.length > 0 && (
-						<span class="tree-anchors">
-							{row.anchors.map((anchor) => (
-								<a class="tree-link tree-link--anchor" href={anchor.href}>
-									{anchor.name}
+<details class="sitemap-disclosure" open={open}>
+	<summary class="sitemap-toggle">
+		<h2 id="sitemap-title" class="sitemap-title">
+			<span class="sitemap-chevron" aria-hidden="true">▸</span>
+			Sitemap
+		</h2>
+		<span class="sitemap-count">{pageLabel}, {noteLabel}</span>
+	</summary>
+	<nav class="site-tree-card" aria-label="Site tree">
+		<ul class="site-tree">
+			{
+				rows.map((row) => (
+					<li class="tree-row">
+						<span class="tree-entry">
+							{row.prefix && <span class="tree-branch" aria-hidden="true">{row.prefix}</span>}
+							{row.href ? (
+								<a class="tree-link" href={row.href}>
+									{row.name}
 								</a>
-							))}
+							) : (
+								<span class="tree-dir">{row.name}</span>
+							)}
 						</span>
-					)}
-				</li>
-			))
-		}
-	</ul>
-	<p class="tree-summary">{pageLabel}, {noteLabel}</p>
-</nav>
+						{row.anchors && row.anchors.length > 0 && (
+							<span class="tree-anchors">
+								{row.anchors.map((anchor) => (
+									<a class="tree-link tree-link--anchor" href={anchor.href}>
+										{anchor.name}
+									</a>
+								))}
+							</span>
+						)}
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</details>
