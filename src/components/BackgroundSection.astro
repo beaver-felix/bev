@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { normalizeChip, type Profile } from '../data/profile';
+import Chip from './Chip.astro';
+import type { Profile } from '../data/profile';
 import { formatIndex } from '../lib/utils';
 
 interface Props {
@@ -21,31 +22,9 @@ const chipGroupCount = profile.chipGroups.length;
 				</dt>
 				<dd class="profile-detail">
 					<div class="profile-chips">
-						{row.items.map((item) => {
-							const chip = normalizeChip(item);
-							return (
-								<span
-									class:list={[
-										'profile-chip',
-										{
-											'profile-chip--focus': row.variant === 'focus',
-											'profile-chip--mono': row.variant === 'mono',
-											'profile-chip--tinted': Boolean(chip.color),
-										},
-									]}
-									style={chip.color ? `--chip-color: ${chip.color}` : undefined}
-								>
-									{chip.icon && (
-										<Icon
-											name={chip.icon}
-											class="profile-chip-icon"
-											aria-hidden="true"
-										/>
-									)}
-									<span>{chip.label}</span>
-								</span>
-							);
-						})}
+						{row.items.map((item) => (
+							<Chip item={item} variant={row.variant} />
+						))}
 					</div>
 				</dd>
 			</div>

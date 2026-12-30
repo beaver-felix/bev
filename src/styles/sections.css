@@ -309,6 +309,10 @@
 }
 
 .project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: center;
   font: 600 9.5px/1.4 var(--sans);
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -316,7 +320,22 @@
   background: var(--surface-tint);
   border: 1px solid var(--border-tint);
   border-radius: 3px;
-  padding: 2px 6px;
+  padding: 2px 7px;
+}
+
+.project-status-icon {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  color: var(--status-color, currentColor);
+}
+
+@supports (color: color-mix(in srgb, red, white)) {
+  .project-status--tinted {
+    color: color-mix(in srgb, var(--status-color) 66%, var(--ink));
+    background: color-mix(in srgb, var(--status-color) 9%, var(--paper));
+    border-color: color-mix(in srgb, var(--status-color) 30%, var(--line));
+  }
 }
 
 .project-year {

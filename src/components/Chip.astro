@@ -1,0 +1,31 @@
+---
+import { Icon } from 'astro-icon/components';
+import { normalizeChip, type ChipItem, type ChipVariant } from '../data/chips';
+
+interface Props {
+	item: ChipItem;
+	variant?: ChipVariant;
+}
+
+const { item, variant = 'default' } = Astro.props;
+const chip = normalizeChip(item);
+---
+
+<span
+	class:list={[
+		'profile-chip',
+		{
+			'profile-chip--focus': variant === 'focus',
+			'profile-chip--mono': variant === 'mono',
+			'profile-chip--tinted': Boolean(chip.color),
+		},
+	]}
+	style={chip.color ? `--chip-color: ${chip.color}` : undefined}
+>
+	{
+		chip.icon && (
+			<Icon name={chip.icon} class="profile-chip-icon" aria-hidden="true" />
+		)
+	}
+	<span>{chip.label}</span>
+</span>

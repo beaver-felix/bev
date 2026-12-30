@@ -1,5 +1,7 @@
 ---
-import type { Project } from '../data/projects';
+import { Icon } from 'astro-icon/components';
+import Chip from './Chip.astro';
+import { PROJECT_STATUS_META, type Project } from '../data/projects';
 import { externalLinkAttrs, formatIndex, isExternalHref } from '../lib/utils';
 
 interface Props {
@@ -14,14 +16,21 @@ const { items } = Astro.props;
 		<ul class="project-list">
 			{items.map((project, idx) => {
 				const demoExternal = project.demo ? isExternalHref(project.demo) : false;
+				const statusMeta = project.status ? PROJECT_STATUS_META[project.status] : null;
 				return (
 					<li class="project-card">
 						<div class="project-card-head">
 							<div class="project-title-row">
 								<span class="project-index">{formatIndex(idx + 1)}</span>
 								<h3 class="project-title">{project.title}</h3>
-								{project.status && (
-									<span class="project-status">{project.status}</span>
+								{statusMeta && (
+									<span
+										class="project-status project-status--tinted"
+										style={`--status-color: ${statusMeta.color}`}
+									>
+										<Icon name={statusMeta.icon} class="project-status-icon" aria-hidden="true" />
+										<span>{statusMeta.label}</span>
+									</span>
 								)}
 							</div>
 							<span class="project-year">{project.year}</span>
@@ -32,7 +41,7 @@ const { items } = Astro.props;
 						<div class="project-card-foot">
 							<div class="profile-chips">
 								{project.stack.map((tech) => (
-									<span class="profile-chip profile-chip--mono">{tech}</span>
+									<Chip item={tech} variant="mono" />
 								))}
 							</div>
 
