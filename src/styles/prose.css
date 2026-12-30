@@ -1,0 +1,334 @@
+/* Editorial prose typography (:where keeps component classes specificity-clean) */
+.chapter-number {
+  font: 600 11px/1.5 var(--sans);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: -7px 0 15px;
+}
+
+:where(.reader-prose) :is(h1, h2, h3, h4) {
+  font-family: var(--sans);
+  color: var(--ink);
+  line-height: 1.2;
+  font-weight: 650;
+}
+
+:where(.reader-prose) h1 {
+  font-size: 48px;
+  letter-spacing: -1.8px;
+  margin: 0 0 28px;
+}
+
+:where(.reader-prose) h2 {
+  font-size: 27px;
+  letter-spacing: -0.6px;
+  margin: 52px 0 20px;
+}
+
+:where(.reader-prose) h3 {
+  font-size: 21px;
+  letter-spacing: -0.25px;
+  margin: 34px 0 16px;
+}
+
+:where(.reader-prose) h4 {
+  font-size: 18px;
+  letter-spacing: -0.1px;
+  margin: 26px 0 12px;
+}
+
+:where(.reader-prose) p {
+  margin: 0 0 21px;
+}
+
+.lead {
+  font-size: 22px;
+  line-height: 1.65;
+  color: var(--ink-lead);
+  margin: 0 0 28px;
+}
+
+:where(.reader-prose) a {
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+}
+
+:where(.reader-prose) a:hover {
+  text-decoration-color: var(--accent);
+}
+
+:where(.reader-prose) em {
+  font-style: italic;
+}
+
+:where(.reader-prose) strong {
+  font-weight: 700;
+}
+
+:where(.reader-prose) hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 38px 0;
+}
+
+:where(.reader-prose) :not(pre) > code {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  background: var(--surface-inline-code);
+  color: var(--ink);
+  border-radius: 3px;
+  padding: 2px 5px;
+  overflow-wrap: anywhere;
+}
+
+:where(.reader-prose) a code {
+  background: none;
+  padding: 0;
+}
+
+:where(.reader-prose) blockquote {
+  margin: 26px 0;
+  padding: 2px 0 2px 24px;
+  border-left: 2px solid var(--quote-rule);
+  color: var(--ink-soft);
+}
+
+:where(.reader-prose) blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+:where(.reader-prose) :is(ol, ul) {
+  padding-left: 1.4em;
+  margin: 0 0 22px;
+}
+
+:where(.reader-prose) ul {
+  list-style: disc;
+}
+
+:where(.reader-prose) ol {
+  list-style: decimal;
+}
+
+:where(.reader-prose) li {
+  padding-left: 6px;
+  margin-bottom: 12px;
+}
+
+:where(.reader-prose) li > p {
+  margin-bottom: 10px;
+}
+
+:where(.reader-prose) li > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Callouts */
+.callout {
+  margin: 30px 0;
+  padding: 22px 26px;
+  background: var(--surface-tint);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 5px 5px 0;
+}
+
+.callout-title {
+  font: 600 11px/1.6 var(--sans);
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin: 0 0 10px;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+/* Code cards */
+.code-card {
+  margin: 25px 0 29px;
+  background: var(--surface-code);
+  border: 1px solid var(--border-code);
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+.code-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 16px 0;
+  font: 600 9px/1.5 var(--sans);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.copy-code {
+  font: 500 11px/1.5 var(--sans);
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.copy-code:hover,
+.copy-code:focus-visible {
+  background: var(--surface-raised);
+  border-color: var(--border-code-hover);
+  color: var(--blue);
+  outline: none;
+}
+
+.code-card pre,
+.code-card pre.astro-code {
+  padding: 12px 18px 18px;
+  margin: 0;
+  overflow-x: auto;
+  tab-size: 4;
+  font: 12.5px/1.8 var(--mono);
+  background-color: transparent;
+  color: var(--code-ink);
+}
+
+.code-card pre code {
+  display: block;
+  font: inherit;
+  white-space: pre;
+  background: none;
+  padding: 0;
+  overflow-wrap: normal;
+  counter-reset: code-line;
+}
+
+.code-card:not(.console) pre code .line::before {
+  counter-increment: code-line;
+  content: counter(code-line);
+  display: inline-block;
+  min-width: 2.2em;
+  text-align: right;
+  margin-right: 1.4em;
+  color: var(--code-muted);
+  user-select: none;
+  font-size: 11px;
+}
+
+.code-card.console {
+  background: var(--surface-console);
+  border-color: var(--border-console);
+}
+
+.code-card.console pre,
+.code-card.console pre.astro-code {
+  color: var(--console-ink);
+}
+
+.code-card.console .code-tools {
+  color: var(--console-muted);
+}
+
+/* Figures & Tables */
+:where(.reader-prose) figure {
+  margin: 34px 0;
+  padding: 24px 18px 18px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+:where(.reader-prose) figure img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+:where(.reader-prose) figcaption {
+  font: 12px/1.7 var(--sans);
+  color: var(--ink-subtle);
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+:where(.reader-prose) table {
+  border-collapse: collapse;
+  font: 14px/1.65 var(--sans);
+  margin: 26px auto;
+  width: 100%;
+}
+
+:where(.reader-prose) :is(th, td) {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+:where(.reader-prose) th {
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom-color: var(--line-strong);
+}
+
+/* Note tags */
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -10px 0 32px;
+  font-family: var(--sans);
+}
+
+.note-tag {
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.4px;
+  color: var(--ink-subtle);
+  background: var(--rail);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 3px 8px;
+}
+
+@media (max-width: 780px) {
+  :where(.reader-prose) h1 {
+    font-size: 36px;
+    letter-spacing: -1.3px;
+    margin-bottom: 22px;
+  }
+
+  :where(.reader-prose) h2 {
+    font-size: 24px;
+    margin-top: 40px;
+  }
+
+  :where(.reader-prose) h3 {
+    font-size: 19px;
+  }
+
+  .lead {
+    font-size: 20px;
+  }
+
+  .code-card {
+    margin-left: -5px;
+    margin-right: -5px;
+  }
+
+  .code-card pre,
+  .code-card pre.astro-code {
+    font-size: 11.5px;
+    padding: 12px;
+  }
+
+  :where(.reader-prose) table {
+    display: block;
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NoteList from '../../components/NoteList.astro';
+import { profile } from '../../data/profile';
+import { getPublishedNotes } from '../../lib/notes';
+
+const notes = await getPublishedNotes();
+const countLabel = `${notes.length} ${notes.length === 1 ? 'NOTE' : 'NOTES'}`;
+---
+
+<Layout
+	title="Notes"
+	description={`All technical notes and writing by ${profile.name}.`}
+	metaLeft="NOTES"
+	metaRight={countLabel}
+	isOverview={false}
+	showToc={false}
+	prev={{ href: '/', label: 'Home', eyebrow: 'OVERVIEW' }}
+>
+	<p class="chapter-number">Archive · {countLabel}</p>
+	<h1>Notes</h1>
+	<p class="lead">All published notes, working logs, and technical writing.</p>
+
+	<NoteList items={notes} />
+</Layout>

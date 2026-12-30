@@ -1,0 +1,89 @@
+@import "tailwindcss" source(none);
+@source "../components";
+@source "../layouts";
+@source "../pages";
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-rail: var(--rail);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-ocean: var(--blue);
+  --color-terracotta: var(--accent);
+  --color-line: var(--line);
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+  --font-mono: var(--mono);
+}
+
+:root {
+  --paper: #fffefa;
+  --surface-raised: #ffffff;
+  --hero-start: #f8f6f0;
+  --rail: #f5f4ef;
+  --rail-hover: #ecebe4;
+  --rail-active: #e5eceb;
+  --rail-w: 236px;
+  --ink: #24343d;
+  --ink-lead: #344e5b;
+  --ink-soft: #465c68;
+  --ink-subtle: #53666e;
+  --muted: #68777e;
+  --blue: #174f70;
+  --accent: #b3643c;
+  --selection: #d8e8eb;
+  --link-underline: #b7ccd8;
+  --quote-rule: #b7c8ce;
+  --line: #e3e5df;
+  --line-strong: #cfd6d0;
+  --surface-inline-code: #edf1f1;
+  --surface-code: #f5f7f8;
+  --border-code: #dce3e7;
+  --border-code-hover: #c8d3d8;
+  --code-ink: #273c48;
+  --code-muted: #94a0a5;
+  --surface-tint: #edf3f4;
+  --border-tint: #d2e0e5;
+  --surface-console: #f1f6f3;
+  --border-console: #dce6df;
+  --console-ink: #315e4c;
+  --console-muted: #6a8778;
+  --sans: var(--font-inter, Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif);
+  --serif: var(--font-source-serif, Charter, "Bitstream Charter", Georgia, "Times New Roman", serif);
+  --mono: var(--font-jetbrains-mono, "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", monospace);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--paper);
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.72;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--blue);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  ::selection {
+    background: var(--selection);
+  }
+}

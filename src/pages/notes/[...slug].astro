@@ -1,0 +1,92 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import {
+	formatDate,
+	formatIsoDate,
+	getNoteNeighbors,
+	getPublishedNotes,
+	type IndexedNote,
+} from '../../lib/notes';
+
+export async function getStaticPaths() {
+	const notes = await getPublishedNotes();
+	return notes.map((item) => ({
+		params: { slug: item.note.id },
+		props: {
+			item,
+			neighbors: getNoteNeighbors(notes, item.note.id),
+		},
+	}));
+}
+
+interface Props {
+	item: IndexedNote;
+	neighbors: {
+		prev: IndexedNote | null;
+		next: IndexedNote | null;
+	};
+}
+
+const { item, neighbors } = Astro.props;
+const { Content, headings } = await render(item.note);
+const { title, description, pubDate, updatedDate, category, tags } = item.note.data;
+
+const prevLink = neighbors.prev
+	? {
+			href: neighbors.prev.href,
+			label: neighbors.prev.note.data.title,
+			eyebrow: `PREVIOUS · ${neighbors.prev.index}`,
+		}
+	: {
+			href: '/notes/',
+			label: 'All notes',
+			eyebrow: 'ARCHIVE',
+		};
+
+const nextLink = neighbors.next
+	? {
+			href: neighbors.next.href,
+			label: neighbors.next.note.data.title,
+			eyebrow: `NEXT · ${neighbors.next.index}`,
+		}
+	: null;
+---
+
+<Layout
+	title={title}
+	description={description}
+	metaLeft="NOTES"
+	metaRight={`${category} ${item.index} · ${formatDate(pubDate)}`}
+	ogType="article"
+	isOverview={false}
+	headings={headings}
+	prev={prevLink}
+	next={nextLink}
+>
+	<p class="chapter-number">
+		{category} {item.index} · <time datetime={formatIsoDate(pubDate)}>{formatDate(pubDate)}</time>
+		{
+			updatedDate && (
+				<>
+					{' '}
+					(Updated <time datetime={formatIsoDate(updatedDate)}>{formatDate(updatedDate)}</time>)
+				</>
+			)
+		}
+	</p>
+	<h1>{title}</h1>
+	<p class="lead">{description}</p>
+
+	{
+		tags.length > 0 && (
+			<div class="note-tags" aria-label="Tags">
+				{tags.map((tag) => (
+					<span class="note-tag">#{tag}</span>
+				))}
+			</div>
+		)
+	}
+
+	<Content />
+</Layout>

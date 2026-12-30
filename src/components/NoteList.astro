@@ -1,0 +1,35 @@
+---
+import { formatDate, formatIsoDate, type IndexedNote } from '../lib/notes';
+
+interface Props {
+	items: readonly IndexedNote[];
+}
+
+const { items } = Astro.props;
+---
+
+{
+	items.length > 0 ? (
+		<div class="contents-group">
+			<ul>
+				{items.map((item) => (
+					<li>
+						<a href={item.href}>
+							<span class="contents-number">{item.index}</span>
+							<span class="contents-title-wrap">
+								<span class="contents-title">{item.note.data.title}</span>
+								<span class="contents-desc">{item.note.data.description}</span>
+							</span>
+							<time class="contents-date" datetime={formatIsoDate(item.note.data.pubDate)}>
+								{formatDate(item.note.data.pubDate)}
+							</time>
+							<span class="contents-arrow" aria-hidden="true">→</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	) : (
+		<p class="empty-state">No notes published yet.</p>
+	)
+}

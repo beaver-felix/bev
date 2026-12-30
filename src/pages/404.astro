@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="Page Not Found"
+	description="The requested page could not be found."
+	metaLeft="ERROR 404"
+	metaRight="NOT FOUND"
+	showToc={false}
+	prev={{ href: '/', label: 'Home', eyebrow: 'OVERVIEW' }}
+>
+	<p class="chapter-number">404 · Not Found</p>
+	<h1>Page not found</h1>
+	<p class="lead">The page or note you requested does not exist or has moved.</p>
+</Layout>

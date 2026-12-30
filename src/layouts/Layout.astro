@@ -1,18 +1,133 @@
 ---
+import type { MarkdownHeading } from 'astro';
+import { Font } from 'astro:assets';
 import Navigation from '../components/Navigation.astro';
-import Social from '../components/Social.astro';
-import "../assets/global.css";
+import TableOfContents from '../components/TableOfContents.astro';
+import { profile } from '../data/profile';
+import { SITE } from '../data/site';
+import '../styles/global.css';
+
+interface PageTurnLink {
+	href: string;
+	label: string;
+	eyebrow: string;
+}
+
+interface Props {
+	title?: string;
+	description?: string;
+	metaLeft?: string;
+	metaRight?: string;
+	ogType?: 'website' | 'article';
+	isOverview?: boolean;
+	showToc?: boolean;
+	headings?: MarkdownHeading[];
+	prev?: PageTurnLink | null;
+	next?: PageTurnLink | null;
+}
+
+const {
+	title = profile.name,
+	description = `Personal site and technical notes by ${profile.name}.`,
+	metaLeft = profile.name.toUpperCase(),
+	metaRight = SITE.defaultMetaRight,
+	ogType = 'website',
+	isOverview = false,
+	showToc = !isOverview,
+	headings = [],
+	prev = null,
+	next = null,
+} = Astro.props;
+
+const fullTitle = title === profile.name ? title : `${title} · ${profile.name}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const hasToc = showToc && tocHeadings.length > 0;
 ---
+
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<title>Beaver Felix</title>
+		<link rel="canonical" href={canonicalUrl} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:type" content={ogType} />
+		<title>{fullTitle}</title>
+		<Font cssVariable="--font-source-serif" preload={[{ style: 'normal', subset: 'latin' }]} />
+		<Font cssVariable="--font-inter" preload={[{ style: 'normal', subset: 'latin' }]} />
+		<Font cssVariable="--font-jetbrains-mono" />
+		<script is:inline>
+			try {
+				if (localStorage.getItem('bev-rail') === 'collapsed') {
+					document.documentElement.dataset.rail = 'collapsed';
+				}
+			} catch (err) {
+				console.debug('rail state unavailable', err);
+			}
+		</script>
 	</head>
-	<body>
-        <Navigation />
-		<Social />
-		<slot />
+	<body class:list={[isOverview ? 'home-page' : 'reading-page', { 'no-toc': !hasToc }]}>
+		<a class="skip-link" href="#reading">Skip to text</a>
+
+		<Navigation />
+
+		<button
+			type="button"
+			class="rail-toggle"
+			aria-controls="site-rail"
+			aria-expanded="true"
+			aria-label="Toggle sidebar"
+			title="Toggle sidebar"
+		>
+			<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<rect x="1.5" y="2.5" width="13" height="11" rx="1.8" />
+				<line x1="5.5" y1="2.5" x2="5.5" y2="13.5" />
+			</svg>
+		</button>
+
+		<div class="reader-layout">
+			<main id="reading">
+				<div class="page-meta">
+					<span>{metaLeft}</span>
+					<span>{metaRight}</span>
+				</div>
+
+				<article class="reader-prose">
+					<slot />
+				</article>
+
+				{
+					(prev || next) && (
+						<nav class="page-turn" aria-label="Pages">
+							{prev && (
+								<a href={prev.href}>
+									<small>{prev.eyebrow}</small>
+									← {prev.label}
+								</a>
+							)}
+							{next && (
+								<a class="next" href={next.href}>
+									<small>{next.eyebrow}</small>
+									{next.label} →
+								</a>
+							)}
+						</nav>
+					)
+				}
+
+				<footer class="page-footer">
+					{profile.name} · Personal notes &amp; writing.
+				</footer>
+			</main>
+
+			{hasToc && <TableOfContents headings={tocHeadings} />}
+		</div>
+
+		<script src="../scripts/reader.ts"></script>
 	</body>
 </html>

@@ -1,0 +1,69 @@
+---
+import type { Project } from '../data/projects';
+import { formatIndex } from '../lib/notes';
+
+interface Props {
+	items: readonly Project[];
+}
+
+const { items } = Astro.props;
+---
+
+{
+	items.length > 0 ? (
+		<ul class="project-list">
+			{items.map((project, idx) => {
+				const demoExternal = project.demo?.startsWith('http') ?? false;
+				return (
+					<li class="project-card">
+						<div class="project-card-head">
+							<div class="project-title-row">
+								<span class="project-index">{formatIndex(idx + 1)}</span>
+								<h3 class="project-title">{project.title}</h3>
+								{project.status && (
+									<span class="project-status">{project.status}</span>
+								)}
+							</div>
+							<span class="project-year">{project.year}</span>
+						</div>
+
+						<p class="project-summary">{project.summary}</p>
+
+						<div class="project-card-foot">
+							<div class="profile-chips">
+								{project.stack.map((tech) => (
+									<span class="profile-chip profile-chip--mono">{tech}</span>
+								))}
+							</div>
+
+							{(project.repo || project.demo) && (
+								<div class="project-links">
+									{project.repo && (
+										<a
+											href={project.repo}
+											target="_blank"
+											rel="noopener noreferrer"
+										>
+											Source <span aria-hidden="true">↗</span>
+										</a>
+									)}
+									{project.demo && (
+										<a
+											href={project.demo}
+											target={demoExternal ? '_blank' : undefined}
+											rel={demoExternal ? 'noopener noreferrer' : undefined}
+										>
+											Visit <span aria-hidden="true">{demoExternal ? '↗' : '→'}</span>
+										</a>
+									)}
+								</div>
+							)}
+						</div>
+					</li>
+				);
+			})}
+		</ul>
+	) : (
+		<p class="empty-state">No projects listed yet.</p>
+	)
+}

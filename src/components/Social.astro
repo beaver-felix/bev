@@ -1,7 +1,43 @@
 ---
+import locationUrl from '../assets/location.svg?url';
+import githubUrl from '../assets/github.svg?url';
+import linkedinUrl from '../assets/linkedin.svg?url';
+import facebookUrl from '../assets/facebook.svg?url';
+import gmailUrl from '../assets/gmail.svg?url';
+import { profile, type SocialIconKey } from '../data/profile';
+
+const iconUrlByKey: Record<SocialIconKey, string> = {
+	location: locationUrl,
+	github: githubUrl,
+	linkedin: linkedinUrl,
+	facebook: facebookUrl,
+	gmail: gmailUrl,
+};
 ---
-<a href="https://facebook.com/043c39/" target="_blank"> Facebook </a> <!-- TODO: Logo -->
-<a href="https://linkedin.com/in/beaver-felix" target="_blank"> LinkedIn </a> <!-- TODO: Logo -->
-<!-- <a href="" target="_blank"> Scholar </a> -->
-<a href="https://github.com/beaver-felix/" target="_blank"> Github </a> <!-- TODO: Logo -->
-<a href="mailto:cuong.m9325@gmail.com" target="_blank"> cuong.m9325@gmail.com </a>
+
+<ul class="social-list" aria-label="Social links">
+	{
+		profile.socials.map((item) => (
+			<li>
+				<a
+					class="social-link"
+					href={item.href}
+					target={item.external ? '_blank' : undefined}
+					rel={item.external ? 'noopener noreferrer' : undefined}
+				>
+					<img
+						class="social-icon"
+						src={iconUrlByKey[item.icon]}
+						width="16"
+						height="16"
+						alt=""
+						aria-hidden="true"
+						loading="lazy"
+						decoding="async"
+					/>
+					<span>{item.label}</span>
+				</a>
+			</li>
+		))
+	}
+</ul>
