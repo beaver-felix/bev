@@ -53,7 +53,7 @@ export const projects: readonly Project[] = [
 	{
 		title: 'Who Speak AI',
 		summary:
-			'A real-time and secure Voice-Authenticated Assistant. Using fine-tuned RawNet3 for speaker verification, security provided via homomorphic encryption and personalized help with MCP.',
+			'A real-time and secured Voice-Authenticated Assistant. Using fine-tuned RawNet3 for speaker verification, homomorphic encryption for security, and MCP for personalized help.',
 		stack: [
 			{ label: 'Python', icon: 'simple-icons:python', color: '#3776ab' },
 			{ label: 'FastAPI', icon: 'simple-icons:fastapi', color: '#009688' },
@@ -70,7 +70,7 @@ export const projects: readonly Project[] = [
 	{
 		title: 'AIC Search',
 		summary:
-			'Fast Multimodal Video/Frame Retrieval System for VBS-style competitions — Ho Chi Minh City\'s AI Challenge 2026: Search keyframes by visual semantics, Vietnamese-language Speech transcripts, or both.',
+			'Fast Multimodal Framewise VideoRetrieval System for VBS-style competitions — Ho Chi Minh City\'s AI Challenge 2026: Search keyframes by visual semantics, Vietnamese-language Speech transcripts, or both.',
 		stack: [
 			{ label: 'Python', icon: 'simple-icons:python', color: '#3776ab' },
 			{ label: 'FastAPI', icon: 'simple-icons:fastapi', color: '#009688' },

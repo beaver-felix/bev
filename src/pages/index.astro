@@ -1,16 +1,16 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import BackgroundSection from '../components/BackgroundSection.astro';
-import NoteList from '../components/NoteList.astro';
-import ProjectList from '../components/ProjectList.astro';
-import { profile } from '../data/profile';
-import { projects } from '../data/projects';
-import { SITE } from '../data/site';
-import { getPublishedNotes } from '../lib/notes';
+import Layout from "../layouts/Layout.astro";
+import BackgroundSection from "../components/BackgroundSection.astro";
+import NoteList from "../components/NoteList.astro";
+import ProjectList from "../components/ProjectList.astro";
+import { profile } from "../data/profile";
+import { projects } from "../data/projects";
+import { SITE } from "../data/site";
+import { getPublishedNotes } from "../lib/notes";
 
 const notes = await getPublishedNotes();
 const latestNotes = notes.slice(0, SITE.latestNotesCount);
-const startHref = latestNotes.length > 0 ? latestNotes[0].href : '/notes/';
+const startHref = latestNotes.length > 0 ? latestNotes[0].href : "/notes/";
 ---
 
 <Layout
@@ -22,13 +22,15 @@ const startHref = latestNotes.length > 0 ? latestNotes[0].href : '/notes/';
 	<section class="book-intro" aria-labelledby="home-title">
 		<div class="book-intro-body">
 			<p class="chapter-number">Overview</p>
-			<h1 id="home-title">Hello, I'm {profile.name}.</h1>
+			<h1 id="home-title">Greetings, I'm {profile.name}.</h1>
 			<p class="book-subtitle">{profile.headline}</p>
 			<p>{profile.bio}</p>
 
 			<div class="book-actions">
 				<a class="read-button" href={startHref}>
-					{latestNotes.length > 0 ? 'Read latest note' : 'Browse notes'}
+					{latestNotes.length > 0
+						? "Read latest note"
+						: "Browse notes"}
 					<span aria-hidden="true">→</span>
 				</a>
 				<a href="#projects">Explore projects</a>
@@ -36,7 +38,11 @@ const startHref = latestNotes.length > 0 ? latestNotes[0].href : '/notes/';
 		</div>
 	</section>
 
-	<section class="project-section" id="projects" aria-labelledby="projects-title">
+	<section
+		class="project-section"
+		id="projects"
+		aria-labelledby="projects-title"
+	>
 		<h2 id="projects-title">Projects</h2>
 		<ProjectList items={projects} />
 	</section>
@@ -45,14 +51,18 @@ const startHref = latestNotes.length > 0 ? latestNotes[0].href : '/notes/';
 		<div class="section-head">
 			<h2 id="notes-title">Notes</h2>
 			<a class="section-more" href="/notes/">
-				All notes{notes.length > 0 ? ` (${notes.length})` : ''}{' '}
+				All notes{notes.length > 0 ? ` (${notes.length})` : ""}{" "}
 				<span aria-hidden="true">→</span>
 			</a>
 		</div>
 		<NoteList items={latestNotes} />
 	</section>
 
-	<section class="profile-section" id="profile" aria-labelledby="profile-title">
+	<section
+		class="profile-section"
+		id="profile"
+		aria-labelledby="profile-title"
+	>
 		<h2 id="profile-title">Background</h2>
 		<BackgroundSection profile={profile} />
 	</section>

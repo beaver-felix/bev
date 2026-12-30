@@ -21,11 +21,26 @@ const chipGroupCount = profile.chipGroups.length;
 					<span>{row.label}</span>
 				</dt>
 				<dd class="profile-detail">
-					<div class="profile-chips">
-						{row.items.map((item) => (
-							<Chip item={item} variant={row.variant} />
-						))}
-					</div>
+					{'subgroups' in row ? (
+						<div class="profile-subgroups">
+							{row.subgroups.map((sub) => (
+								<div class="profile-subgroup">
+									<span class="profile-sublabel">{sub.label}:</span>
+									<div class="profile-chips">
+										{sub.items.map((item) => (
+											<Chip item={item} variant={row.variant} />
+										))}
+									</div>
+								</div>
+							))}
+						</div>
+					) : (
+						<div class="profile-chips">
+							{row.items.map((item) => (
+								<Chip item={item} variant={row.variant} />
+							))}
+						</div>
+					)}
 				</dd>
 			</div>
 		))

@@ -161,6 +161,27 @@
   min-width: 0;
 }
 
+.profile-subgroups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-subgroup {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: baseline;
+}
+
+.profile-sublabel {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
 .profile-chips {
   display: flex;
   flex-wrap: wrap;
@@ -592,8 +613,13 @@
     padding: 15px 0;
   }
 
+  .profile-sublabel,
   .profile-prose {
     font-size: 15.5px;
+  }
+
+  .profile-subgroup {
+    grid-template-columns: 96px minmax(0, 1fr);
   }
 
   .project-card {
