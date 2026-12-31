@@ -41,7 +41,7 @@ const sections = HOME_SECTIONS.map((sec) => ({
 		<nav aria-label="Site navigation">
 			<div class="nav-label">Sections</div>
 			{sections.map((sec) => {
-				const isActive = isHome && sec.id === 'reading';
+				const isActive = isHome && Boolean(sec.isRoot);
 				return (
 					<>
 						<a

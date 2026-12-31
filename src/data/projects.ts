@@ -64,7 +64,7 @@ export const projects: readonly Project[] = [
 		],
 		year: '2026',
 		status: 'Active',
-		repo: 'https://github.com/beaver-felix/WhoSpeakAI',
+		repo: 'https://github.com/beaver-felix/Who-Speak-AI',
 		demo: '/',
 	},
 	{

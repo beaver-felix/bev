@@ -19,7 +19,7 @@ const startHref = latestNotes.length > 0 ? latestNotes[0].href : "/notes/";
 	metaRight="HOME"
 	isOverview={true}
 >
-	<section class="book-intro" aria-labelledby="home-title">
+	<section class="book-intro" id="about" aria-labelledby="home-title">
 		<div class="book-intro-body">
 			<p class="chapter-number">Overview</p>
 			<h1 id="home-title">Greetings, I'm {profile.name}.</h1>
@@ -60,10 +60,10 @@ const startHref = latestNotes.length > 0 ? latestNotes[0].href : "/notes/";
 
 	<section
 		class="profile-section"
-		id="profile"
-		aria-labelledby="profile-title"
+		id="background"
+		aria-labelledby="background-title"
 	>
-		<h2 id="profile-title">Background</h2>
+		<h2 id="background-title">Background</h2>
 		<BackgroundSection profile={profile} />
 	</section>
 </Layout>

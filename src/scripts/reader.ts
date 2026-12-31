@@ -145,11 +145,12 @@ function initHomeSectionSpy(): void {
 		});
 	}
 
+	const topSectionId = navLinks[0].dataset.section;
 	const sections = navLinks
 		.map((link) => (link.dataset.section ? document.getElementById(link.dataset.section) : null))
-		.filter((el): el is HTMLElement => el !== null && el.id !== 'reading');
+		.filter((el): el is HTMLElement => el !== null && el.id !== topSectionId);
 
-	bindScrollSpy(sections, setActive, { topResetId: 'reading' });
+	bindScrollSpy(sections, setActive, { topResetId: topSectionId });
 }
 
 function initSitemapDisclosure(): void {

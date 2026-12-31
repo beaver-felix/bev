@@ -129,7 +129,7 @@ function flattenTree(root: TreeNode): SitemapRow[] {
 
 async function buildSitemapTree(): Promise<SitemapTree> {
 	const root = createNode('');
-	root.anchors = HOME_SECTIONS.filter((sec) => sec.isAnchor).map((sec) => ({
+	root.anchors = HOME_SECTIONS.map((sec) => ({
 		name: `#${sec.id}`,
 		href: `/#${sec.id}`,
 	}));

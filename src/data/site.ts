@@ -1,12 +1,12 @@
 import { formatIndex } from '../lib/utils';
 
-export type HomeSectionId = 'reading' | 'projects' | 'notes' | 'profile' | 'sitemap';
+export type HomeSectionId = 'about' | 'projects' | 'notes' | 'background' | 'sitemap';
 
 export interface HomeSection {
 	index: string;
 	id: HomeSectionId;
 	navLabel: string;
-	isAnchor: boolean;
+	isRoot?: boolean;
 	isGlobal?: boolean;
 }
 
@@ -24,11 +24,11 @@ export const SITE = {
 } as const;
 
 const ORDERED_SECTIONS: readonly Omit<HomeSection, 'index'>[] = [
-	{ id: 'reading', navLabel: 'Home', isAnchor: false },
-	{ id: 'projects', navLabel: 'Projects', isAnchor: true },
-	{ id: 'notes', navLabel: 'Notes', isAnchor: true },
-	{ id: 'profile', navLabel: 'Background', isAnchor: true },
-	{ id: 'sitemap', navLabel: 'Sitemap', isAnchor: true, isGlobal: true },
+	{ id: 'about', navLabel: 'Home', isRoot: true },
+	{ id: 'projects', navLabel: 'Projects' },
+	{ id: 'notes', navLabel: 'Notes' },
+	{ id: 'background', navLabel: 'Background' },
+	{ id: 'sitemap', navLabel: 'Sitemap', isGlobal: true },
 ];
 
 export const HOME_SECTIONS: readonly HomeSection[] = ORDERED_SECTIONS.map((sec, idx) => ({
@@ -38,6 +38,6 @@ export const HOME_SECTIONS: readonly HomeSection[] = ORDERED_SECTIONS.map((sec, 
 
 export function getSectionHref(section: HomeSection, isHome: boolean): string {
 	if (isHome || section.isGlobal) return `#${section.id}`;
-	if (section.isAnchor) return `/#${section.id}`;
-	return '/';
+	if (section.isRoot) return '/';
+	return `/#${section.id}`;
 }
